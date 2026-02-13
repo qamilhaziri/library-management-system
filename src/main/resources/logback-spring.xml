@@ -1,0 +1,38 @@
+<configuration>
+    <property name="AllLogName" value="AllLogFile"></property>
+
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <appender name="FileAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>${AllLogName}.log</file>
+        <append>true</append>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${AllLogName}.%d{yyyy-ww}.gz</fileNamePattern>
+            <maxHistory>15</maxHistory>
+        </rollingPolicy>
+
+
+        <encoder>
+            <pattern>%d -- [%C] : [%p] : { %M } -- %m %n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="ConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${CONSOLE_LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="com.library.libraryapp" level="info" additivity="false" >
+        <appender-ref ref="FileAppender"/>
+    </logger>
+
+    <root level="info">
+        <appender-ref ref="ConsoleAppender"/>
+    </root>
+
+
+
+</configuration>
